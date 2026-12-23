@@ -29,11 +29,10 @@ module.exports = {
             // 2. Pausa obligatoria
             await new Promise(resolve => setTimeout(resolve, 1500));
 
-            // 3. Audio comentado temporalmente
+            // 3. Audio de alarma enviado como audio normal (Opción 2)
             try {
-                // const media = MessageMedia.fromFilePath('./audios/danger-alarm-sound-effect-meme.mp3');
-                // await client.sendMessage(msg.from, media, { sendAudioAsVoice: true });
-                // console.log("🔊 (SILENCIADO) Audio de rally detectado pero no enviado.");
+                const media = MessageMedia.fromFilePath('./audios/danger-alarm-sound-effect-meme.mp3');
+                await client.sendMessage(msg.from, media);
             } catch (audioError) {
                 console.log("No se pudo cargar el audio del rally:", audioError);
             }

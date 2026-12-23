@@ -4,7 +4,7 @@ module.exports = {
         try {
             const chat = await client.getChatById(msg.from);
 
-            // Verificamos que se use en un grupo, si no no hay a quién difamar
+            // Verificamos que se use en un grupo
             if (!chat.isGroup) {
                 return msg.reply("❌ ¡Los chismes son solo para los grupos! Acá en privado no hay gracia.");
             }
@@ -30,8 +30,9 @@ module.exports = {
             const user2Id = random2.id._serialized;
             const user2Num = user2Id.split('@')[0];
 
-            // 🤫 LISTA DE CHISMES
+            // 🤫 MEGA LISTA DE CHISMES (Originales + Nuevos + Picantes/Funables)
             const chismes = [
+                // --- LOS CLÁSICOS DEL GREMIO ---
                 `👀 Se rumorea que @${user1Num} se besa a escondidas con @${user2Num} en los rallies.`,
                 `🫣 Se rumorea que @${user1Num} ataca vetas y después se hace el inocente en el chat.`,
                 `⚔️ Se rumorea que @${user1Num} ataca campamentos solo para completar las kills semanales.`,
@@ -72,19 +73,83 @@ module.exports = {
                 `🌙 Se rumorea que @${user1Num} juega a escondidas cuando su pareja se queda dormida.`,
                 `📱 Se rumorea que @${user1Num} borra el historial de WhatsApp después de hablar con @${user2Num}.`,
                 `👀 Se rumorea que @${user1Num} está saliendo con dos personas del gremio y ninguna sabe de la otra.`,
-                `💋 Se rumorea que @${user1Num} se besó con @${user2Num} y ambos acordaron fingir que nunca pasó.`,
                 `😳 Se rumorea que @${user1Num} está enamorado/a de la pareja de su mejor amigo/a.`,
                 `💔 Se rumorea que @${user1Num} volvió con su ex, pero todavía no se lo cuenta a nadie.`,
                 `👀 Se rumorea que @${user1Num} tiene un amante y que @${user2Num} sabe perfectamente quién es.`,
                 `💌 Se rumorea que @${user1Num} recibe mensajes de su ex todas las noches.`,
                 `🤫 Se rumorea que @${user1Num} terminó su relación por alguien que conoció hace apenas unas semanas.`,
-                `💋 Se rumorea que @${user1Num} y @${user2Num} dicen ser "solo amigos", pero nadie les cree.`,
                 `👀 Se rumorea que @${user1Num} y @${user2Num} tuvieron algo en el pasado que ninguno de los dos quiere recordar.`,
                 `😭 Se rumorea que @${user1Num} llora cada vez que mueren sus tropas.`,
                 `👀 Se rumorea que @${user1Num} filtra información de D$G a un gremio enemigo.`,
                 `🚽 Se rumorea que @${user1Num} juega hasta en el baño.`,
                 `👀 Se rumorea que @${user1Num} tiene una cuenta secreta mucho más fuerte que la que todos conocen.`,
-                `🚗 Se rumorea que @${user1Num} vendió su carro para comprar una cuenta.`
+                `🚗 Se rumorea que @${user1Num} vendió su carro para comprar una cuenta.`,
+
+                // --- LOS NUEVOS CHISMES ---
+                `👀 Dicen que @${user1Num} está enamorado/a de @${user2Num}, pero tiene tanto miedo al rechazo que prefiere hacerse el/la indiferente.`,
+                `📱 @${user1Num} le reclama fidelidad a @${user2Num}, pero debería revisar primero sus propios mensajes privados. 👀`,
+                `💔 Se rumorea que @${user1Num} y @${user2Num} terminaron su relación, pero ninguno quiere soltar al otro. ¡Qué novela!`,
+                `🗣️ @${user1Num} habla mal de @${user2Num} cada vez que puede, pero cuando lo/la tiene enfrente parece su fan número uno.`,
+                `😏 @${user1Num} tiene dos conversaciones abiertas: una con @${user2Num} y otra con su próximo problema. 😂`,
+                `💍 Dicen que @${user1Num} está buscando pareja, pero @${user2Num} todavía no sabe que está participando en el casting.`,
+                `😒 @${user1Num} le tiene celos a @${user2Num}, aunque insiste en que no siente absolutamente nada.`,
+                `🤝 @${user1Num} y @${user2Num} dicen que son solamente amigos. ¡Claro, y yo soy la reina de Inglaterra!`,
+                `🕵️‍♂️ @${user1Num} descubrió una infidelidad, pero lo más triste es que @${user2Num} todavía no sabe que ya lo descubrieron.`,
+                `❤️‍🩹 @${user1Num} quiere volver con @${user2Num}, pero su orgullo no le permite escribir primero.`,
+                `🏳️ @${user1Num} dice que es fiel a su gremio, pero tiene más solicitudes de ingreso enviadas que tropas T4.`,
+                `⚔️ @${user1Num} y @${user2Num} se pelean por los rallies, pero sospechamos que el verdadero problema es que ambos quieren ser el favorito del R5.`,
+                `🐳 @${user1Num} presume de ser una ballena, pero cuando @${user2Num} lo busca para un duelo desaparece hasta del Reino.`,
+                `🏃‍♂️ @${user1Num} abandonó el gremio por problemas con @${user2Num}. Ahora resulta que el problema eran todos, hasta el perro del líder.`,
+                `🎁 Dicen que @${user1Num} le da maná a @${user2Num} por amistad. ¡Qué bonita es la solidaridad en este Reino! 😂`,
+                `💘 @${user1Num} tiene más romances en Lords Mobile que castillos quemados. ¿A qué hora juega realmente?`,
+                `🛡️ @${user1Num} dice que no le tiene miedo a nadie, pero cuando @${user2Num} aparece en el informe de exploración, activa escudo en tiempo récord.`,
+                `💪 @${user1Num} y @${user2Num} compiten por ver quién tiene más poder, pero ninguno puede competir en cantidad de excusas para no participar en Barón.`,
+                `🚪 @${user1Num} entró al gremio por @${user2Num}, se quedó por un tiempo y ahora amenaza con irse de nuevo. ¡Esto ya parece una telenovela!`,
+                `📰 @${user1Num} dice que no le interesa el chisme del Reino, pero sabe quién cambió de gremio, quién quemó a @${user2Num} y quién está enamorado.`,
+                `😎 @${user1Num} dice que superó a @${user2Num}, pero cada vez que publica algo, aparece entre los primeros en verlo. ¡Supéralo, cariño!`,
+                `😈 @${user1Num} le está siendo infiel a su pareja con @${user2Num}. Lo peor es que todos sospechan, pero se hacen los distraídos.`,
+                `⚖️ @${user1Num} y @${user2Num} tienen una relación tan complicada que ni los abogados de divorcio quieren intervenir.`,
+                `😠 @${user1Num} asegura que no siente nada por @${user2Num}, pero se pone más celoso/a que guardia de castillo cuando alguien se le acerca.`,
+                `🤫 @${user1Num} le contó un secreto a @${user2Num} y ahora lo sabe hasta el vecino que todavía no descargó el juego.`,
+                `🎭 @${user1Num} está jugando a dos puntas, y @${user2Num} está a punto de enterarse. ¡Qué difícil debe ser mantener tantos turnos!`,
+                `🕊️ @${user1Num} dice que quiere tranquilidad, pero siempre termina buscando a @${user2Num} para discutir.`,
+                `🥺 @${user1Num} está enamorado/a de @${user2Num}, pero está esperando que le dé una oportunidad de una vez.`,
+                `🚫 @${user1Num} bloqueó a @${user2Num}, pero utiliza la cuenta de un amigo para seguir mirando qué hace. 😂`,
+                `⏳ Dicen que @${user1Num} y @${user2Num} tienen algo pendiente, pero ninguno quiere dar el primer paso. ¡Menos orgullo y más acción!`,
+                `😡 @${user1Num} está celoso/a porque @${user2Num} le da más atención al chat global que a sus propios compañeros de gremio. ¡Esto ya parece un reality!`,
+                `🕵️ @${user1Num} dice que juega por diversión, pero lleva tres días investigando quién lo espió y quién habló mal de él/ella con @${user2Num}.`,
+                `🤐 @${user1Num} tiene algo que confesarle a @${user2Num}, pero parece que el gremio entero ya se enteró primero.`,
+                `👀 Si @${user1Num} supiera lo que @${user2Num} dice de él/ella cuando no está conectado/a, cambiaría hasta de Reino.`,
+                `💣 @${user1Num} y @${user2Num} tienen un enemigo en común: ¡su propio historial de conversaciones!`,
+                `🧳 Hay un jugador que está en el gremio equivocado por culpa de un romance que salió mal: @${user1Num}.`,
+                `🍿 El verdadero evento del Reino no es Barón ni Paladín, es ver cómo @${user1Num} y @${user2Num} se tiran indirectas por el chat.`,
+
+                // --- CHISMES PICANTES Y FUNABLES ---
+                `🌶️ Se filtró que @${user1Num} tiene una carpeta oculta en el celu llena de capturas de @${user2Num}... y no son precisamente de reportes de batalla.`,
+                `🚨 ¡FUNABLE! Dicen que @${user1Num} armó un grupo paralelo sin @${user2Num} solo para poder criticarlo/a tranquilo/a.`,
+                `🔞 Se rumorea que @${user1Num} manda fotos "de una sola vista" a @${user2Num} cada vez que pierde un rally para que se le pase el enojo.`,
+                `🐍 ¡Cuidado! @${user1Num} le jura lealtad a @${user2Num} por privado, pero en el chat de R4 pide que lo/la expulsen todas las semanas.`,
+                `📸 Dicen que si se filtra el chat privado entre @${user1Num} y @${user2Num}, los dos terminan cancelados y migrando de país.`,
+                `🔥 Se rumorea que @${user1Num} le dijo a su pareja que "estaba trabajando horas extra", pero en realidad estaba haciendo llamada caliente con @${user2Num}.`,
+                `💀 ¡Escándalo! @${user1Num} se hizo una cuenta fake para tirarle onda a @${user2Num} y probar si le era fiel... y cayó redondito/a.`,
+                `😈 Se rumorea que @${user1Num} y @${user2Num} se conocieron en el gremio, se odiaban a muerte y terminaron mandándose audios a las 3 de la mañana.`,
+                `💸 ¡Funable! Dicen que @${user1Num} le pidió plata prestada a @${user2Num} "para una emergencia" y al rato apareció con equipo mítico nuevo.`,
+                `👀 Se rumorea que @${user1Num} tiene el chat de @${user2Num} archivado y con clave para que su pareja no lo vea.`,
+                `🎭 Dicen que @${user1Num} se hace el/la santo/a en el grupo, pero le tira los perros por privado a medio gremio (empezando por @${user2Num}).`,
+                `🚩 ¡Alerta roja! @${user1Num} le dio las coordenadas de @${user2Num} al gremio enemigo solo porque no le respondió un mensaje.`,
+                `🍑 Se rumorea que @${user1Num} vende contenido en secreto y su suscriptor número uno es @${user2Num} con una cuenta anónima.`,
+                `🍷 Dicen que @${user1Num} toma dos copas y le empieza a mandar mensajes comprometedores a @${user2Num} que al día siguiente borra de la vergüenza.`,
+                `🤡 ¡Terrible! @${user1Num} critica a los que son infieles, pero tiene agendado/a a @${user2Num} como "Mecánico 2" en el celular.`,
+                `🔇 Se rumorea que @${user1Num} tiene silenciado el grupo del gremio hace 6 meses, pero entra corriendo cada vez que escribe @${user2Num}.`,
+                `💣 Dicen que @${user1Num} sabe un secreto tan oscuro de @${user2Num} que podría destruir su reputación con un solo screenshot.`,
+                `🥵 Se rumorea que @${user1Num} y @${user2Num} hicieron videollamada "para coordinar la guerra" y terminaron olvidándose hasta del escudo.`,
+                `🐀 ¡Ratón nivel Dios! Dicen que @${user1Num} roba cuentas abandonadas de otros gremios y @${user2Num} le ayuda a vaciarles los recursos.`,
+                `👀 Se rumorea que @${user1Num} todavía guarda los audios subidos de tono que le mandó @${user2Num} "por si algún día se pelean".`,
+                `⚡ ¡Drama total! Dicen que @${user1Num} se metió en la relación de @${user2Num} y ahora se hace el/la desentendido/a en el grupo.`,
+                `🕵️‍♀️ Se rumorea que @${user1Num} stalkea las redes sociales de la pareja de @${user2Num} desde una cuenta trucha.`,
+                `🛏️ Dicen que @${user1Num} le dice "buenas noches, me voy a dormir" a su pareja, pero se queda hasta las 4 AM chateando con @${user2Num}.`,
+                `🔥 ¡Funadísimo! Se rumorea que @${user1Num} se ríe de los chistes de @${user2Num} en el grupo, pero le tira hate por atrás con todo el mundo.`,
+                `💋 Dicen que si @${user1Num} y @${user2Num} se llegan a cruzar en la vida real, el gremio se queda sin dos jugadores por una semana.`
             ];
 
             // Elegimos un chisme al azar de la lista
@@ -96,8 +161,8 @@ module.exports = {
             await chat.sendMessage(respuesta, { mentions: [user1Id, user2Id] });
 
         } catch (error) {
-            console.error("Falla en !chismes:", error);
+            console.error("Falla en !chisme:", error);
             msg.reply("❌ Uy, se me olvidó el chisme. Ocurrió un error.");
         }
     }
-}
+};

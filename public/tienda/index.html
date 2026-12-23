@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ananá Bot · Tienda {D$G}</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand-box">
+                <img class="brand-logo" id="brand-logo" src="imagenes/logo-anana.jpeg" alt="Logo de Ananá Bot">
+                <span class="brand-fallback" id="brand-fallback">🍍</span>
+                <div class="brand-text">
+                    <h1 class="brand-title">Ananá Bot</h1>
+                    <p class="brand-subtitle">Tienda Gremial · {D$G} Familia Gremial</p>
+                </div>
+            </div>
+
+            <div class="user-stats" id="user-stats">
+                <span class="stat-pill" id="user-name">Cargando...</span>
+                <span class="stat-pill stat-coins" id="user-coins">0 monedas</span>
+                <span class="stat-pill" id="user-level">Nv. 1</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="banner-status" id="banner-status" hidden></section>
+
+        <section class="buffs-bar" id="buffs-bar" aria-label="Buffos activos" hidden></section>
+
+        <nav class="category-bar" aria-label="Categorías de la tienda" id="category-bar">
+            <button type="button" class="cat-btn active" data-cat="todos">✨ Todos</button>
+            <button type="button" class="cat-btn" data-cat="arma">⚔️ Armas</button>
+            <button type="button" class="cat-btn" data-cat="bala">🔫 Balas</button>
+            <button type="button" class="cat-btn" data-cat="chaleco">🛡️ Chalecos</button>
+            <button type="button" class="cat-btn" data-cat="bonificador">🚨 Protectores y Bonos</button>
+            <button type="button" class="cat-btn" data-cat="alcancia">🐷 Alcancía</button>
+            <button type="button" class="cat-btn" data-cat="regalo">🎁 Regalos</button>
+        </nav>
+
+        <section class="panel">
+            <h2 class="panel-title">Catálogo para comprar</h2>
+            <div class="items-grid" id="catalogo-lista"></div>
+        </section>
+
+        <section class="panel">
+            <h2 class="panel-title">Tu inventario (usar / vender ítems)</h2>
+            <div class="items-grid" id="inventario-lista"></div>
+        </section>
+    </main>
+
+    <div class="modal-backdrop" id="modal-info" hidden>
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modal-info-titulo">Detalle del ítem</h3>
+                <button type="button" class="btn-secondary" id="btn-cerrar-info">Cerrar</button>
+            </div>
+            <div class="modal-body" id="modal-info-cuerpo"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

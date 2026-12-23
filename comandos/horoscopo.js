@@ -1,5 +1,5 @@
 module.exports = {
-    name: '!horoscopo',
+    name: '!horóscopo',
     execute: async (msg, client, args) => {
         try {
             const chat = await client.getChatById(msg.from);
@@ -11,18 +11,9 @@ module.exports = {
             const signoLimpio = args[0].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
             
             const signosDiccionario = {
-                'aries': 'Aries',
-                'tauro': 'Tauro',
-                'geminis': 'Géminis',
-                'cancer': 'Cáncer',
-                'leo': 'Leo',
-                'virgo': 'Virgo',
-                'libra': 'Libra',
-                'escorpio': 'Escorpio',
-                'sagitario': 'Sagitario',
-                'capricornio': 'Capricornio',
-                'acuario': 'Acuario',
-                'piscis': 'Piscis'
+                'aries': 'Aries', 'tauro': 'Tauro', 'geminis': 'Géminis', 'cancer': 'Cáncer',
+                'leo': 'Leo', 'virgo': 'Virgo', 'libra': 'Libra', 'escorpio': 'Escorpio',
+                'sagitario': 'Sagitario', 'capricornio': 'Capricornio', 'acuario': 'Acuario', 'piscis': 'Piscis'
             };
 
             if (!signosDiccionario[signoLimpio]) {
@@ -31,6 +22,7 @@ module.exports = {
 
             const nombreSignoOficial = signosDiccionario[signoLimpio];
 
+            // Semilla diaria única por signo para que no cambie durante el día
             const hoy = new Date();
             const fechaString = `${hoy.getFullYear()}-${hoy.getMonth() + 1}-${hoy.getDate()}`;
             
@@ -42,57 +34,82 @@ module.exports = {
             }
             const randomDiario = Math.abs(hash);
 
-            const amorDb = [
-                "Hoy es un día para dar el primer paso. No te quedes esperando.",
-                "Cuidado con los malentendidos, pensá dos veces antes de enviar ese mensaje.",
-                "Una persona del pasado podría reaparecer. Mantené la guardia alta.",
-                "La conexión con tu entorno está en su mejor momento, aprovechá para socializar.",
-                "El amor propio es tu prioridad hoy. Ponete esa ropa con la que te sentís bien y disfrutá tu espacio.",
-                "Hay cierta tensión en el ambiente. Evitá discusiones innecesarias en el grupo o en casa.",
-                "Alguien te está mirando de reojo, pero vos estás más enfocado en tus propios asuntos.",
-                "Ese visto clavado no es personal, a veces la gente también tiene una vida ocupada.",
-                "Excelente jornada para invitar a alguien a tomar unos mates o un tereré y charlar de la vida.",
-                "Cupido está con mala puntería hoy. Mejor esquivá cualquier intento de coqueteo y concentrate en lo tuyo.",
-                "Un detalle inesperado te va a sacar una sonrisa. Valorá las pequeñas cosas.",
-                "Estás atrayendo buenas energías. Alguien nuevo podría entrar a tu círculo de confianza."
+            // --- GENERADOR DE AMOR --- (10 x 10 x 10 = 1,000 combinaciones)
+            const amorSujeto = [
+                "Los astros indican que hoy", "La energía de Venus resalta que", "Cupido anda rondando y",
+                "El universo conspira para que", "Tu magnetismo personal está por las nubes, así que",
+                "Hay una alineación extraña, lo que significa que", "Las cartas del destino muestran que",
+                "Una luna favorable sugiere que", "Tu aura está muy receptiva hoy, por lo tanto",
+                "Las vibras cósmicas te advierten que"
             ];
-            
-            const dineroDb = [
-                "Evitá gastos innecesarios, se viene un pago imprevisto en los próximos días.",
-                "Buena racha para los negocios, para pedir un favor o buscar nuevas oportunidades.",
-                "Ese proyecto que tenías pausado, o ese código que te daba error, empieza a mostrar señales de vida.",
-                "Ojo con las compras impulsivas en internet.",
-                "Día ideal para organizar tus finanzas y empezar a tachar deudas.",
-                "La suerte está de tu lado. Podrías recibir un ingreso que no estabas esperando.",
-                "El universo dice que no es el mejor momento para suscribirse a más plataformas. Aguantá con lo que tenés.",
-                "Una idea de emprendimiento te va a dar vueltas en la cabeza. Anotala, tiene futuro.",
-                "Cuidá la billetera, hoy tenés el impulso de gastar en juegos o microtransacciones que realmente no necesitás.",
-                "Se aproxima una buena oportunidad académica o laboral, estate atento a las notificaciones.",
-                "Día clave para invertir en tu educación o en herramientas que te hagan crecer profesionalmente.",
-                "Cuidado con prestar plata hoy, es muy probable que no la vuelvas a ver en un buen tiempo."
+            const amorAccion = [
+                "una persona de tu pasado intentará contactarte", "alguien de tu círculo cercano te mirará con otros ojos",
+                "vas a recibir un mensaje que te dejará pensando", "tu relación actual necesitará un poco más de diálogo",
+                "te vas a cruzar con alguien que cambiará tu perspectiva", "sentirás la necesidad de aislarte un poco",
+                "habrá cierta tensión o malentendidos en el aire", "descubrirás un secreto que te tenían guardado",
+                "es un momento ideal para invitar unos mates o un tereré", "tu encanto natural abrirá puertas inesperadas"
             ];
-            
-            const saludDb = [
-                "Tanta pantalla te está pasando factura. Salí a caminar y aflojá la vista.",
-                "Tu energía está por las nubes, aprovechá para hacer eso que venís posponiendo.",
-                "Cuidado con el estrés, tomate 10 minutos para respirar y desconectar el cerebro.",
-                "Dormí más horas, tu cuerpo te está pidiendo un buen descanso a gritos.",
-                "Excelente vitalidad, ideal para arrancar un nuevo hábito saludable.",
-                "Cuidado con los excesos o comidas pesadas. Tu estómago te pide tregua hoy.",
-                "La postura frente a la PC te está matando la espalda. Enderezate un poco, por favor.",
-                "El clima pesado te puede jugar una mala pasada. Mantenete hidratado y a la sombra.",
-                "Estás consumiendo demasiada información tóxica. Hacé un detox de redes sociales por hoy.",
-                "Un poco de ejercicio no te vendría mal. Aunque sea levantate a buscar agua más seguido.",
-                "Cuidado con los cambios bruscos de temperatura o las lluvias sorpresa al salir.",
-                "Hoy es un buen día para mimarte. Escuchá música, relajá y andá a dormir temprano."
+            const amorConsejo = [
+                "así que mantené la mente abierta.", "pero no te confíes demasiado pronto.",
+                "por lo tanto, pensá dos veces antes de responder.", "así que animate a dar el primer paso.",
+                "pero recordá que tu paz mental es la prioridad.", "así que dejá que las cosas fluyan sin forzarlas.",
+                "por ende, no tomes decisiones apresuradas hoy.", "así que mostrate tal cual sos, sin filtros.",
+                "pero poné límites si sentís que te invaden.", "así que preparate para una linda sorpresa."
             ];
-            
-            const coloresDb = ["Rojo", "Azul", "Verde", "Amarillo", "Blanco", "Negro", "Violeta", "Naranja", "Gris", "Celeste"];
 
-            const prediccionAmor = amorDb[randomDiario % amorDb.length];
-            const prediccionDinero = dineroDb[(randomDiario + 1) % dineroDb.length];
-            const prediccionSalud = saludDb[(randomDiario + 2) % saludDb.length];
-            const colorSuerte = coloresDb[(randomDiario + 3) % coloresDb.length];
+            // --- GENERADOR DE DINERO --- (1,000 combinaciones)
+            const dineroSujeto = [
+                "En el plano financiero,", "Mercurio retrógrado o directo, la realidad es que", 
+                "Tus números de hoy marcan que", "Las finanzas astrológicas indican que",
+                "Tu zona de la abundancia está activa, lo que significa que", "El karma económico dice que",
+                "En cuanto a tu billetera,", "Los astros del trabajo sugieren que",
+                "Tu suerte financiera hoy dicta que", "Las energías de Júpiter apuntan a que"
+            ];
+            const dineroAccion = [
+                "se viene un gasto que no tenías en el radar", "una oportunidad de negocio brillante pasará frente a ti",
+                "alguien te pedirá plata prestada", "vas a encontrar dinero donde no lo esperabas",
+                "tu esfuerzo en ese proyecto empezará a dar frutos", "sentirás el impulso de hacer una compra innecesaria por internet",
+                "un pago que venía demorado por fin se liberará", "es un buen momento para pedir un favor o cobrar una deuda",
+                "una inversión riesgosa podría tentarte", "el trabajo en equipo te traerá beneficios económicos"
+            ];
+            const dineroConsejo = [
+                "así que cuidá el bolsillo y evitá derrochar.", "por lo tanto, invertí con inteligencia.",
+                "pero aprendé a decir que no si no te sobra.", "así que ahorrá esa plata para el futuro.",
+                "pero no te duermas en los laureles, seguí esforzándote.", "así que cerrá las aplicaciones de compras por hoy.",
+                "por ende, usá ese ingreso para tapar agujeros.", "así que hablá con seguridad y reclamá lo tuyo.",
+                "pero consultá con alguien que sepa antes de meterte.", "así que mantené buenas relaciones con tu entorno."
+            ];
+
+            // --- GENERADOR DE SALUD --- (1,000 combinaciones)
+            const saludSujeto = [
+                "Sobre tu bienestar físico,", "Tu energía vital señala que", "El tarot de la salud marca que",
+                "Tus defensas hoy muestran que", "El estrés acumulado indica que", "Tu cuerpo físico te está diciendo que",
+                "En cuanto a tu estado de ánimo,", "Las estrellas advierten que", "El horóscopo de tu cuerpo revela que",
+                "Tu ciclo de descanso sugiere que"
+            ];
+            const saludAccion = [
+                "necesitás desconectarte urgente de las pantallas", "estás en tu punto máximo de vitalidad",
+                "tu espalda y cuello te pasarán factura", "necesitás consumir más agua y menos cafeína",
+                "un pequeño malestar podría molestarte por la tarde", "te sentirás con ganas de arrancar un nuevo deporte",
+                "tu sistema digestivo pedirá comida más liviana", "la falta de horas de sueño te pondrá de mal humor",
+                "tu mente estará muy acelerada y ansiosa", "sentirás una paz interior poco común"
+            ];
+            const saludConsejo = [
+                "así que salí a dar una vuelta y respirá aire puro.", "por lo tanto, aprovechá para moverte duro hoy.",
+                "así que mejorá tu postura en la silla urgente.", "pero no te automediques, si duele de verdad, consultá.",
+                "así que comé algo sano y dejá los excesos.", "por ende, andá a dormir temprano esta noche.",
+                "así que hacé unos ejercicios de estiramiento.", "pero tomate 10 minutos para relajar la mente.",
+                "así que bajá un cambio y no te exijas de más.", "por lo tanto, disfrutá el momento y relajate."
+            ];
+
+            const coloresDb = ["Rojo pasión", "Azul marino", "Verde esmeralda", "Amarillo mostaza", "Blanco paz", "Negro elegante", "Violeta místico", "Naranja vibrante", "Gris plata", "Celeste cielo", "Turquesa", "Bordó"];
+
+            // Armamos las combinaciones usando distintos desplazamientos (+1, +2, +3) para que no se repitan los índices
+            const prediccionAmor = `${amorSujeto[randomDiario % amorSujeto.length]} ${amorAccion[(randomDiario + 1) % amorAccion.length]} ${amorConsejo[(randomDiario + 2) % amorConsejo.length]}`;
+            const prediccionDinero = `${dineroSujeto[(randomDiario + 3) % dineroSujeto.length]} ${dineroAccion[(randomDiario + 4) % dineroAccion.length]} ${dineroConsejo[(randomDiario + 5) % dineroConsejo.length]}`;
+            const prediccionSalud = `${saludSujeto[(randomDiario + 6) % saludSujeto.length]} ${saludAccion[(randomDiario + 7) % saludAccion.length]} ${saludConsejo[(randomDiario + 8) % saludConsejo.length]}`;
+            
+            const colorSuerte = coloresDb[(randomDiario + 9) % coloresDb.length];
             const numeroSuerte = (randomDiario % 99) + 1;
 
             const authorId = msg.author || msg.from;
